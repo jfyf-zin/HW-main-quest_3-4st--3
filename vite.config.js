@@ -1,6 +1,26 @@
-export default defineConfig({
-  // base 的寫法:
-  // base: '/Repository 的名稱/'
+import { ViteEjsPlugin } from "vite-plugin-ejs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { glob } from "glob";
+import liveReload from "vite-plugin-live-reload";
+
+function moveOutputPlugin() {
+  return {
+    name: "move-output",
+    enforce: "post",
+    apply: "build",
+    async generateBundle(options, bundle) {
+      for (const fileName in bundle) {
+        if (fileName.startsWith("pages/")) {
+          const newFileName = fileName.slice("pages/".length);
+          bundle[fileName].fileName = newFileName;
+        }
+      }
+    },
+  };
+}
+
+export default {
   base: "/HW-main-quest_3-4st--3/",
   plugins: [
     liveReload(["./layout/**/*.ejs", "./pages/**/*.ejs", "./pages/**/*.html"]),
@@ -8,7 +28,6 @@ export default defineConfig({
     moveOutputPlugin(),
   ],
   server: {
-    // 啟動 server 時預設開啟的頁面
     open: "pages/index.html",
   },
   build: {
@@ -27,4 +46,4 @@ export default defineConfig({
     },
     outDir: "dist",
   },
-});
+};
