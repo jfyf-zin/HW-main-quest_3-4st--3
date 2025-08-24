@@ -24,7 +24,7 @@ function moveOutputPlugin() {
 
 export default defineConfig(({ mode }) => ({
   // 本地開發用 "/"，部署 (build) 才用 repo 名
-  base: mode === "development" ? "/" : "/HW-main-quest-3st-4st-2/",
+  base: mode === "development" ? "/" : "/HW-main-quest_3-4st--3/",
   plugins: [
     liveReload(["./layout/**/*.ejs", "./pages/**/*.ejs", "./pages/**/*.html"]),
     ViteEjsPlugin(),
